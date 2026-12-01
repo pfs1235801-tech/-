@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقعي</title>
+<style>
+body { background: black; color: white; text-align: center; font-family: sans-serif; margin: 0; padding: 20px; }
+video { width: 100%; max-width: 500px; border-radius: 15px; }
+button { background: #ffcc00; border: none; padding: 15px 30px; font-size: 20px; font-weight: bold; border-radius: 10px; margin-top: 20px; }
+#test { background: green; padding: 10px; margin-top: 20px; border-radius: 10px; display: none; }
+</style>
+</head>
+<body>
+
+<h1>اهلا بيك في موقعي</h1>
+<video controls src="Hj.mp4"></video>
+<br>
+<button onclick="showAd()">دوس هنا عشان تشغل الاعلان</button>
+
+<div id="test">✅ الكود شغال تمام ، الاعلان المفروض يفتح دلوقتي</div>
+
+<script>
+// ده لينك الاعلان بتاعك انت ، اللي جبناه من Monetag
+var myAdLink = "https://uplcm.com/4/12390047";
+
+var adOpened = false;
+
+function showAd() {
+  document.getElementById('test').style.display = 'block';
+  if (!adOpened) {
+    adOpened = true;
+    // هيفتح الاعلان في صفحة جديدة
+    window.open(myAdLink, '_blank');
+  }
+}
+
+// كمان لو دوست في اي حتة في الموقع ، هيفتح الاعلان اول مرة بس
+document.addEventListener('click', function() {
+  if (!adOpened) {
+    adOpened = true;
+    window.open(myAdLink, '_blank');
+  }
+});
+</script>
+
+</body>
+</html>
